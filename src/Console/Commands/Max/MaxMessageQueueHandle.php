@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace VioletSun\MAX\Console\Commands\Max;
 
-use App\Models\Max\MaxMessageQueue;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
+use VioletSun\MAX\Models\Max\MaxMessageQueue;
 
 class MaxMessageQueueHandle extends Command
 {
@@ -33,6 +33,8 @@ class MaxMessageQueueHandle extends Command
         $limit = (int)($this->option('limit') ?? 10);
 
         MaxMessageQueue::query()
+            ->orderBy('priority')
+            ->orderBy('id')
             ->limit($limit)
             ->get()
             ->each(function (MaxMessageQueue $queueMessage) use (&$processedMessagesCount) {

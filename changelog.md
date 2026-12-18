@@ -2,6 +2,10 @@
 
 All notable changes to `MAX` will be documented in this file.
 
+## Version 1.3.5 - 2026-12-18
+- Add configurable message queue priority with a default value of `99`.
+- Process lower priority values first while preserving FIFO order for equal priorities.
+
 ## Version 1.0.1.6 - 2026-06-23
 Methods:
 - MAX::me()

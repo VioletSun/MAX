@@ -19,6 +19,7 @@ class MessageBuilder
     protected array $attachments = [];
     protected mixed $link = null;
     protected bool $notify = true;
+    protected int $priority = 99;
     protected MessageFormatEnum $format;
 
     public function __construct(array $array = [])
@@ -28,6 +29,7 @@ class MessageBuilder
         $this->disable_link_preview = $array["disable_link_preview"] ?? false;
         $this->text = $array["text"] ?? '';
         $this->notify = $array["notify"] ?? true;
+        $this->priority = $array["priority"] ?? 99;
         $this->format = isset($array["format"]) ? (
         $array["format"] instanceof MessageFormatEnum
             ? $array["format"]
@@ -81,6 +83,16 @@ class MessageBuilder
     public function disableNotify(): MessageBuilder
     {
         $this->notify = false;
+        return $this;
+    }
+
+    /**
+     * @param int $priority
+     * @return $this
+     */
+    public function priority(int $priority): MessageBuilder
+    {
+        $this->priority = $priority;
         return $this;
     }
 
@@ -164,6 +176,7 @@ class MessageBuilder
 
         return MaxMessageQueue::query()->create([
             'chat_id' => $this->chat_id,
+            'priority' => $this->priority,
             'data' => $this->toArray(),
         ]);
     }

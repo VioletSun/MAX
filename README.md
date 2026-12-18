@@ -139,21 +139,22 @@ Max::builder()
 
 **Send message with Queue**
 
+Messages queued without an explicit priority use `99`. Lower priority values are processed first; messages with the same priority are processed in queue order.
+
+```php
+Max::builder()
+    ->chatId(1234567890)
+    ->text("Urgent message")
+    ->priority(1)
+    ->queue();
+```
+
+The default priority can be used when no ordering preference is needed:
+
 ```php
 Max::builder()
     ->chatId(1234567890)
     ->text("Lorem Ipsum is simply dummy text of the printing and typesetting industry.")
-    ->attachments(function (AttachmentsBuilder $builder) {
-        $builder->image(
-            token: "TOKEN_IMAGE"
-        );
-        $builder->inlineKeyboard(
-            $builder->button->callback(
-                text: "Lorem Ipsum 1",
-                payload: "lorem-ipsum-1",
-            )
-        );
-    })
     ->queue();
 ```
 

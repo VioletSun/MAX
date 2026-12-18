@@ -13,6 +13,7 @@
     - [ ] ReplyButtonType
 - [ ] Objects
     - [ ] Update
+        - add to channel, update users
         - [ ] message
           - [ ] adding a user to a chat when they write there
           - [ ] link

@@ -11,6 +11,7 @@ use VioletSun\MAX\Objects\Message\Message;
 
 /**
  * @property int $chat_id
+ * @property int $priority
  * @property array $data
  */
 class MaxMessageQueue extends Model
@@ -22,7 +23,17 @@ class MaxMessageQueue extends Model
      */
     protected $fillable = [
         'chat_id',
+        'priority',
         'data',
+    ];
+
+    /**
+     * The model's default attribute values.
+     *
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'priority' => 99,
     ];
 
     /**
@@ -33,6 +44,7 @@ class MaxMessageQueue extends Model
     protected function casts(): array
     {
         return [
+            'priority' => 'integer',
             'data' => 'array',
         ];
     }
